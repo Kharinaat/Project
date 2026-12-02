@@ -13,7 +13,7 @@
 
 | Membre (NOM, prénom) | Compte GitHub |
 |---|---|
-| RANDRIAMANANA Fenoaina | @kharinaat |
+| RANDRIAMANANA Fenoaina Kharinat | @kharinaat |
 | RAZAFINTSALAMA Oeli | @razafintsalamaoeli-ops |
 
 | | |

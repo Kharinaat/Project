@@ -46,7 +46,6 @@ Organisation du dépôt (un mot par fichier ou dossier) :
 
 ```
 README.md
-[notebook ou fichier source à ajouter]
 resultats.csv
 courbe.png
 instances/

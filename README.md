@@ -18,9 +18,9 @@
 
 | | |
 |---|---|
-| **Dépôt** | https://github.com/… |
-| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui / Non |
-| **Date du dernier commit** | … |
+| **Dépôt** | https://github.com/Kharinaat/Project |
+| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui |
+| **Date du dernier commit** |02/12/2026 |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
 
@@ -30,7 +30,7 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 
 | | |
 |---|---|
-| **Langage et version** | … |
+| **Langage et version** | Python |
 | **Bibliothèques utilisées** (et pourquoi) | … |
 | **Générateur pseudo-aléatoire** | … (lequel, comment il est initialisé) |
 | **Graines** | … |
@@ -215,7 +215,8 @@ Cochez une case :
 
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
 |---|---|---|---|
-| … | … | … | … |
+| Kharinat | ChatGpt | comprendre, coder | fichiers, fonctions |
+| Oeli | ChatGpt | concevoir , coder | fonctions |
 
 ### Principales invites (prompts)
 

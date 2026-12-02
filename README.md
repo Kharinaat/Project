@@ -243,9 +243,9 @@ Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une
 
 | Membre | Contributions principales (parties, fichiers, fonctions) |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
+| Oeli | fichiers , fonctions |
+| Kharinat | parties , fichiers |
+
 
 ---
 
@@ -261,6 +261,6 @@ Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, qu
 
 | Membre | Date |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
+| RANDRIAMANANA Kharinat | 02/12/2026 |
+| RAZAFINTSALAMA Oeli | 02/12/2026 |
+

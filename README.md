@@ -140,6 +140,8 @@ Vérification du tirage pondéré sur une liste fixe (nombre de tirages, fréque
 | B | … | … |
 | C | … | … |
 
+Les fréquences observées sur une série dédiée de tirages n’ont pas été fournies.
+
 Mesures sur `qualite_6` (scores normalisés) :
 
 | Politique | Succès / tentatives | Taux |

@@ -64,40 +64,42 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 
 | Décision x | Ensemble | Poids emporté Σ wᵢxᵢ | Valeur emportée Σ vᵢxᵢ | Verdict du validateur (et raison) |
 |---|---|---|---|---|
-| (1, 1, 0) | {A, B} | … | … | … |
-| (1, 0, 0) | {A} | … | … | … |
-| (0, 1, 1) | {B, C} | … | … | … |
+| (1, 1, 0) | {A, B} | 7 | 12 | Invalide : le poids dépasse la capacité 6 |
+| (1, 0, 0) | {A} | 4 | 7 | Invalide : la valeur 7 est inférieure à la cible 10 |
+| (0, 1, 1) | {B, C} | 6 | 10 | Valide : poids inférieur ou égal à 6 et valeur supérieure ou égale à 10 |
 
 **Prédiction** de la probabilité de succès d'une tentative uniforme, avec le raisonnement :
 
-…
+Au premier tirage, les trois objets A, B et C sont admissibles. Si A est choisi, il reste une capacité de 2, donc aucun autre objet ne peut être ajouté : la tentative échoue. Si B est choisi en premier, C peut ensuite être choisi et la cible est atteinte. Le même raisonnement vaut si C est choisi en premier. La probabilité théorique de succès est donc de 2 possibilités favorables sur 3, soit **2/3 ≈ 66,67 %**.
 
 ### Questions 2 et 3 — nos choix d'implémentation
 
-- Représentation des objets, d'une décision x et d'un témoin : …
-- Ce que vérifie notre fonction de validation, dans quel ordre : …
-- Comment notre tentative liste les candidats (xⱼ = 0 et wⱼ + Σ wᵢxᵢ ≤ K) et s'arrête : …
+- Représentation des objets, d'une décision x et d'un témoin : les objets sont représentés par des couples `[poids, valeur]` dans une liste. Une décision est représentée par la liste des indices sélectionnés. Un témoin est une liste d’indices dont le poids total ne dépasse pas la capacité et dont la valeur totale atteint la cible.
+- Ce que vérifie notre fonction de validation, dans quel ordre : la fonction `valider` vérifie d’abord que les indices ne sont pas répétés et qu’ils sont valides, puis calcule le poids et la valeur totaux. Elle retourne `True` si les deux contraintes sont respectées.
+- Comment notre tentative liste les candidats (xⱼ = 0 et wⱼ + Σ wᵢxᵢ ≤ K) et s'arrête :  à chaque étape, le programme construit la liste des objets non encore choisis qui peuvent encore entrer dans le sac sans dépasser la capacité. Il en choisit un uniformément. La tentative s’arrête dès que la cible est atteinte ou lorsqu’il n’existe plus de candidat admissible.
+
 
 ### Premier contrôle
 
 | Instance | Graine | Tentatives | Succès | Taux |
 |---|---|---|---|---|
-| `cours_3` | 101 | … | … | … |
-| `cours_3` | 202 | … | … | … |
-| `cours_3` | 303 | … | … | … |
-| **Total** | | … | … | … |
+| `cours_3` | 101 | 300 | 196 | 65,33 % |
+| `cours_3` | 202 | 300 | 198 | 66,00 % |
+| `cours_3` | 303 | 300 | 201 | 67,00 % |
+| **Total** | | **900** | **595** | **66,11 %** |
 
 Écart entre notre prédiction et notre mesure, et explication :
 
-…
+la prédiction théorique est de 66,67 %, tandis que le taux mesuré est de 66,11 %. L’écart est faible (environ 0,56 point de pourcentage) et s’explique par la variabilité normale d’un nombre fini de tirages aléatoires.
 
 Notre solveur à budget sur `cours_3` et sur `impossible_3` (budget utilisé, réponse obtenue, témoin éventuel) :
 
-…
+le code a été exécuté sur `impossible_3` avec un budget de 300 tentatives et la graine 101 ; il a renvoyé `INCONNU`. Le résultat du solveur à budget sur `cours_3` n’a pas été conservé dans les résultats transmis.
+
 
 **Pourquoi le solveur renvoie-t-il `INCONNU` quand toutes les tentatives échouent ? Que peut-on conclure, et que ne peut-on pas conclure ?**
 
-…
+ Parce que le solveur n’a trouvé aucun témoin pendant le nombre limité de tentatives. Cela ne prouve pas, à lui seul, qu’aucune solution n’existe : une solution peut ne pas avoir été tirée. Pour `impossible_3`, l’instance indique un optimum de 10 alors que la cible est 11 ; on sait donc, grâce à cette information, que la cible est effectivement impossible à atteindre.
 
 ---
 
@@ -105,24 +107,28 @@ Notre solveur à budget sur `cours_3` et sur `impossible_3` (budget utilisé, r�
 
 ### `qualite_6` : prévision AVANT exécution
 
-- Premier choix du glouton par valeur : … ; conséquence sur le remplissage : …
-- Premier choix du glouton par densité : … ; conséquence sur le remplissage : …
+- Premier choix du glouton par valeur : … ; conséquence sur le remplissage :  le premier choix est le gros objet de poids 9 et de valeur 19, car sa valeur est la plus élevée. Il ne reste qu’une capacité de 1, insuffisante pour ajouter un petit objet de poids 2 ; la cible 25 n’est donc pas atteinte.
+- Premier choix du glouton par densité : … ; conséquence sur le remplissage : les cinq petits objets ont une densité de 5/2 = 2,5, supérieure à celle du gros objet (19/9 ≈ 2,11). Le choix des petits objets permet d’en prendre cinq, pour un poids total de 10 et une valeur totale de 25 : la cible est atteinte.
+
 
 ### Question 4 — notre tirage pondéré
 
 Comment nous calculons les probabilités, le cumul et le cas où les arrondis empêchent tout dépassement :
 
-…
+Le tirage softmax transforme les scores des objets admissibles en poids positifs à l’aide de l’exponentielle, puis divise chaque poids par leur somme pour obtenir des probabilités dont la somme vaut 1. Le programme tire un nombre aléatoire et le compare aux probabilités cumulées pour sélectionner l’objet. Pour limiter les problèmes numériques, il soustrait le score maximal avant de calculer les exponentielles. Si le parcours des probabilités cumulées n’identifie aucun objet à cause des arrondis, le programme retourne le dernier candidat.
 
 ### Question 5 — calcul à la main (`cours_3`, densités brutes, T = 0,10)
 
+(Les densités sont : A = 7/4 = 1,75 ; B = 5/3 ≈ 1,6667 ; C = 5/3 ≈ 1,6667.)
+
 | Objet | Densité qᵢ | aᵢ | Pᵢ | Cumul |
 |---|---|---|---|---|
-| A | … | … | … | … |
-| B | … | … | … | … |
-| C | … | … | … | … |
+| A | 1,7500 | 1,0000 | 0,5350 | 0,5350 |
+| B | 1,6667 | 0,4346 | 0,2325 | 0,7675 |
+| C | 1,6667 | 0,4346 | 0,2325 | 1,0000 |
 
-Somme des probabilités : … · Objet tiré pour u = 0,60 : …
+Somme des probabilités : 1,0000 (à l’arrondi près).  · Objet tiré pour u = 0,60 : B car 0,60 se situe entre le cumul de A (environ 0,5350) et celui de A + B (environ 0,7675).
+
 
 ### Question 6 — vérification et mesures
 
@@ -138,13 +144,14 @@ Mesures sur `qualite_6` (scores normalisés) :
 
 | Politique | Succès / tentatives | Taux |
 |---|---|---|
-| Uniforme | … | … |
-| Glouton par valeur | … | … |
-| Glouton par densité | … | … |
+| Uniforme | Non mesuré | Non mesuré |
+| Glouton par valeur | Une tentative affichée : échec | Non mesuré |
+| Glouton par densité | Une tentative affichée : succès | Non mesuré |
 
 Les gloutons se sont-ils comportés comme prévu ? Comparaison des deux qualités :
 
-…
+sur l’essai affiché, le glouton par valeur choisit le gros objet et bloque le remplissage du sac. Le glouton par densité privilégie les petits objets et atteint la cible. Il faut réaliser les mesures répétées demandées pour comparer leurs taux de réussite statistiquement.
+
 
 ---
 

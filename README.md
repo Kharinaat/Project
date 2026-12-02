@@ -178,7 +178,7 @@ Sur `compromis_10`, si le tirage favorise presque toujours le plus grand score, 
 
 ### Question 8 — courbe et analyse
 
-![Taux de succès en fonction de T](chemin/vers/notre_courbe.png)
+![Taux de succès en fonction de T](https://github.com/Kharinaat/Project/blob/main/Courbe.png)
 
 **Meilleur réglage essayé :** T = 0,15, avec 503 succès sur 900 tentatives, soit 55,89 %.
 

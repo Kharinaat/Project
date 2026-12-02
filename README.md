@@ -9,7 +9,7 @@
 
 # Sac à dos 0–1 — compte rendu
 
-**Groupe :** … (5 étudiants au plus) · **Mention et niveau :** …
+**Groupe :** Aingana · **Mention et niveau :** IGGLIA M1
 
 | Membre (NOM, prénom) | Compte GitHub |
 |---|---|
@@ -31,26 +31,30 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 | | |
 |---|---|
 | **Langage et version** | Python |
-| **Bibliothèques utilisées** (et pourquoi) | … |
-| **Générateur pseudo-aléatoire** | … (lequel, comment il est initialisé) |
-| **Graines** | … |
-| **Tentatives par graine et par réglage** | … |
+| **Bibliothèques utilisées** (et pourquoi) | `json` pour lire les instances JSON ; `random` pour les tirages pseudo-aléatoires ; `math` pour le calcul softmax ; `csv` pour enregistrer les mesures ; `matplotlib.pyplot` pour tracer le graphique  |
+| **Générateur pseudo-aléatoire** | `random.Random(graine)` de la bibliothèque standard Python ; un générateur est initialisé avec chaque graine |
+| **Graines** | 101, 202 et 303 |
+| **Tentatives par graine et par réglage** | 300 |
 
 Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
 ```
-…
+Ouvrir le notebook Google Colab du groupe et exécuter toutes les cellules dans l’ordre. Le code utilisé pendant les essais doit être ajouté au dépôt (par exemple sous la forme d’un notebook `.ipynb` ou d’un fichier Python) avant le rendu.
 ```
 
 Organisation du dépôt (un mot par fichier ou dossier) :
 
 ```
-…
+README.md
+[notebook ou fichier source à ajouter]
+resultats.csv
+courbe.png
+instances/
 ```
 
 Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et sens de chacune.
 
-…
+ `reglage` désigne la stratégie ou la température ; `graine` est la graine pseudo-aléatoire ; `succes` est le nombre de tentatives réussies ; `tentatives` est le nombre de tentatives exécutées ; `taux_succes` est le quotient `succes / tentatives`. Le fichier contient une ligne par réglage et par graine.
 
 ---
 

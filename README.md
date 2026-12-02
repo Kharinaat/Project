@@ -238,7 +238,7 @@ Copiez les invites les plus importantes, telles qu'elles ont été écrites, en 
 | Partie | Repris tel quel | Modifié (comment, pourquoi) | Rejeté (pourquoi) |
 |---|---|---|---|
 | Code et explications | Certaines explications et la structure générale du programme ont servi de base | À compléter après vérification et adaptation du code par le groupe | À compléter |
-| Compte rendu | Les tableaux et analyses ont été préparés à partir des résultats affichés par Colab | Les informations manquantes ont été signalées comme non traitées plutôt que remplacées par des chiffres estimés | À compléter
+| Compte rendu | Les tableaux et analyses ont été préparés à partir des résultats affichés par Colab | Les informations manquantes ont été signalées comme non traitées plutôt que remplacées par des chiffres estimés | -
 
 ### Comment nous avons vérifié
 

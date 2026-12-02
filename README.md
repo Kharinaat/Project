@@ -161,41 +161,36 @@ sur l’essai affiché, le glouton par valeur choisit le gros objet et bloque le
 
 Avant de mesurer, sur `compromis_10` : que se passe-t-il si le tirage favorise presque toujours le plus grand score ? Et si les dix objets sont presque équiprobables ?
 
-…
+Sur `compromis_10`, si le tirage favorise presque toujours le plus grand score, il choisit l’objet A (densité 7/4 = 1,75). Après cet objet, la capacité restante est 2 et aucun autre objet ne peut être ajouté : la tentative échoue. Si les objets deviennent presque équiprobables, le comportement se rapproche du tirage uniforme ; les chances de trouver la combinaison B + C diminuent par rapport à une température intermédiaire qui favorise les objets utiles sans choisir systématiquement A.
+
 
 ### Question 7 — mesures (graines 101, 202, 303 ; 300 tentatives par graine)
 
 | Réglage | Succès / tentatives (total des 3 graines) | Taux |
 |---|---|---|
-| Uniforme | … | … |
-| Glouton par densité (T = 0) | … | … |
-| T = 0,05 | … | … |
-| T = 0,15 | … | … |
-| T = 0,30 | … | … |
-| T = 0,70 | … | … |
-| T = 2 | … | … |
+| Uniforme | 19 / 900 | 2,11 % |
+| Glouton par densité (T = 0) | 0 / 900 | 0,00 % |
+| T = 0,05 | 341 / 900 | 37,89 % |
+| T = 0,15 | 503 / 900 | 55,89 % |
+| T = 0,30 | 390 / 900 | 43,33 % |
+| T = 0,70 | 121 / 900 | 13,44 % |
+| T = 2 | 42 / 900 | 4,67 % |
 
 ### Question 8 — courbe et analyse
 
 ![Taux de succès en fonction de T](chemin/vers/notre_courbe.png)
 
-**Meilleur réglage essayé :** …
+**Meilleur réglage essayé :** T = 0,15, avec 503 succès sur 900 tentatives, soit 55,89 %.
 
 **Explication de sa position** (rôle du premier choix, objets encore admissibles au deuxième tirage) :
 
-…
+à T = 0, le glouton choisit toujours l’objet ayant le score maximal. Il choisit A en premier ; il ne reste ensuite pas assez de capacité pour ajouter B ou C, ce qui explique le taux nul. À une température intermédiaire comme 0,15, le tirage favorise encore les objets de meilleur score mais peut choisir B ou C en premier. L’autre objet de cette paire reste alors admissible et permet d’atteindre la cible avec un poids total de 6 et une valeur totale de 10. À température élevée, les objets de faible densité sont davantage sélectionnés, ce qui réduit le taux de réussite. Parmi les températures testées, 0,15 donne le meilleur résultat sur cette instance et ce protocole.
 
 ---
 
 ## 4. Approfondissement (facultatif)
 
-Tableau ou fichier CSV de référence : …
-
-1. Deux cibles sur la même instance : …
-2. Les trois tailles à fraction d'optimum fixée : …
-3. Comparaison des deux familles : …
-4. Effet de la taille, conclusion : …
-5. Comment interpréter un taux mesuré de 0 % : …
+**Non traité.**
 
 ---
 
@@ -203,7 +198,7 @@ Tableau ou fichier CSV de référence : …
 
 En deux phrases : quelle partie du tirage serait réutilisable pour choisir le prochain token d'un modèle de langage, et d'où proviendraient alors les scores ?
 
-…
+Le mécanisme de tirage pondéré pourrait être réutilisé pour sélectionner le prochain token parmi plusieurs tokens candidats. Dans un modèle de langage, les scores proviendraient du modèle lui-même (par exemple ses logits), puis seraient transformés en probabilités avant le tirage.
 
 ---
 
@@ -211,7 +206,7 @@ En deux phrases : quelle partie du tirage serait réutilisable pour choisir le p
 
 Quelle stratégie trouve le plus souvent une solution avec un budget fixé, et dans quelles conditions ? Appuyez chaque affirmation sur un chiffre mesuré.
 
-…
+Sur l’instance `compromis_10`, la meilleure stratégie parmi celles testées est le softmax avec T = 0,15 : elle obtient 503 succès sur 900 tentatives, soit 55,89 %. Le glouton par densité obtient 0 % et le tirage uniforme 2,11 %. Les températures trop élevées donnent également de moins bons résultats. Ces résultats montrent qu’un réglage intermédiaire, qui équilibre préférence pour les bons scores et exploration, est le plus efficace parmi les réglages testés sur cette instance. Cette conclusion ne doit pas être généralisée à toutes les instances sans expériences supplémentaires.
 
 ---
 
@@ -222,33 +217,34 @@ Quelle stratégie trouve le plus souvent une solution avec un budget fixé, et d
 Cochez une case :
 
 - [ ] Aucun membre du groupe n'a utilisé d'outil d'IA pour ce hackathon.
-- [ ] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
+- [x] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
 
 ### Outils utilisés
 
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
 |---|---|---|---|
 | Kharinat | ChatGpt | comprendre, coder | fichiers, fonctions |
-| Oeli | ChatGpt | concevoir , coder | fonctions |
+| Oeli | ChatGpt | concevoir , coder | fonctions, rédiger |
 
 ### Principales invites (prompts)
 
 Copiez les invites les plus importantes, telles qu'elles ont été écrites, en indiquant le membre concerné. Ajoutez le lien de partage de la conversation si l'outil le permet.
 
-1. …
-2. …
+1. « Guide-nous pour la prochaine étape. » https://chatgpt.com/share/6b0ffc17-872c-83ea-8f74-befd375abc71?ogimg=plain 
+2. « Tu peux me compléter le readme ? »
 
 ### Ce que nous avons fait des réponses
 
 | Partie | Repris tel quel | Modifié (comment, pourquoi) | Rejeté (pourquoi) |
 |---|---|---|---|
-| … | … | … | … |
+| Code et explications | Certaines explications et la structure générale du programme ont servi de base | À compléter après vérification et adaptation du code par le groupe | À compléter |
+| Compte rendu | Les tableaux et analyses ont été préparés à partir des résultats affichés par Colab | Les informations manquantes ont été signalées comme non traitées plutôt que remplacées par des chiffres estimés | À compléter
 
 ### Comment nous avons vérifié
 
 Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une erreur ou limite repérée dans une réponse d'IA, ou dites qu'il n'y en a pas eu.
 
-…
+Nous avons exécuté le programme dans Google Colab et comparé les résultats aux calculs manuels sur `cours_3`. Nous avons vérifié que B + C pèse 6 et vaut 10, que la somme des probabilités softmax de la question 5 vaut environ 1 et que le tirage avec u = 0,60 sélectionne B. Nous avons également comparé les taux affichés aux nombres de succès et aux 900 tentatives. Les mesures dédiées de la question 6 sur `qualite_6` restent à effectuer.
 
 ---
 
@@ -256,7 +252,7 @@ Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une
 
 | Membre | Contributions principales (parties, fichiers, fonctions) |
 |---|---|
-| Oeli | fichiers , fonctions |
+| Oeli | fichiers , fonctions, parties |
 | Kharinat | parties , fichiers |
 
 
